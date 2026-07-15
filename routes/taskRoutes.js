@@ -1,6 +1,7 @@
 const express = require("express");
-
 const router = express.Router();
+
+const auth = require("../middleware/auth");
 
 const {
     getTasks,
@@ -9,14 +10,14 @@ const {
     deleteTask
 } = require("../controllers/taskController");
 
-const validateTask = require("../middleware/validateTask");
+router.get("/", auth, getTasks);
 
-router.get("/", getTasks);
 
-router.post("/", validateTask, createTask);
+router.post("/", auth, createTask);
 
-router.put("/:id", validateTask, updateTask);
+router.put("/:id", auth, updateTask);
 
-router.delete("/:id", deleteTask);
+router.delete("/:id", auth, deleteTask);
+
 
 module.exports = router;

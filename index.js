@@ -5,18 +5,19 @@ const pool = require("./db");
 
 const taskRoutes = require("./routes/taskRoutes");
 const userRoutes = require("./routes/userRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
 
 app.use(express.json());
 
-
+app.use("/auth", authRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/users", userRoutes);
 
-
 app.get("/", async (req, res) => {
+
     try {
 
         const result = await pool.query("SELECT NOW()");
@@ -35,9 +36,13 @@ app.get("/", async (req, res) => {
             success: false,
             message: "Database connection failed"
         });
+
     }
+
 });
 
 app.listen(process.env.PORT, () => {
+
     console.log(`Server running on port ${process.env.PORT}`);
+
 });

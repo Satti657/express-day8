@@ -1,6 +1,6 @@
 const pool = require("../db");
 const bcrypt = require("bcrypt");
-
+const jwt = require("jsonwebtoken");
 
 
 async function getUser(req, res) {
@@ -213,21 +213,32 @@ async function loginUser(req, res) {
 
         }
 
+        const token = jwt.sign(
+    {
+        id: user.id,
+        email: user.email
+    },
+    process.env.JWT_SECRET,
+    {
+        expiresIn: "1h"
+    }
+);
 
+res.status(200).json({
 
-        res.status(200).json({
+    success: true,
 
-            success: true,
+    message: "Login successful.",
 
-            message: "Login successful.",
+    token,
 
-            user: {
-                id: user.id,
-                name: user.name,
-                email: user.email
-            }
+    user: {
+        id: user.id,
+        name: user.name,
+        email: user.email
+    }
 
-        });
+});
 
 
 
